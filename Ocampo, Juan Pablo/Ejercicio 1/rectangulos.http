@@ -14,7 +14,7 @@ POST {{url}}/rectangulos
 Content-Type: application/json
 
 {
-  "ladoA": -4,
+  "ladoA": 5,
   "ladoB": 4
 }
 
@@ -29,4 +29,4 @@ Content-Type: application/json
 }
 
 ### borrar rectangulo
-DELETE {{url}}/rectangulos/6
+DELETE {{url}}/rectangulos/9

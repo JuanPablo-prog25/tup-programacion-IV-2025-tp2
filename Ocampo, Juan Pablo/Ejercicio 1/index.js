@@ -20,6 +20,24 @@ app.get("/", (req, res) => {
   res.send("API de rectangulos funcionando");
 });
 
+// obtener detalle de un rectángulo
+app.get("/rectangulos/:id", async (req, res) => {
+  const id = Number(req.params.id);
+  const [rows] = await db.execute("SELECT * FROM rectangulos WHERE id=?", [id]);
+
+  if (rows.length === 0) {
+    return res.status(404).json({ success: false, message: "Rectangulo no encontrado" });
+  }
+
+  res.json({ success: true, data: rows[0] });
+});
+
+// obtener los rectangulos
+app.get("/rectangulos", async (req, res) => {
+  const [rows] = await db.execute("SELECT * FROM rectangulos");
+  res.json({ success: true, data: rows });
+});
+
 // Validación de lados
 function validarLados(ladoA, ladoB) {
   if (typeof ladoA !== "number" || typeof ladoB !== "number") 
@@ -81,23 +99,6 @@ app.put("/rectangulos/:id", async (req, res) => {
   });
 });
 
-// obtener los rectangulos
-app.get("/rectangulos", async (req, res) => {
-  const [rows] = await db.execute("SELECT * FROM rectangulos");
-  res.json({ success: true, data: rows });
-});
-
-// obtener detalle de un rectángulo
-app.get("/rectangulos/:id", async (req, res) => {
-  const id = Number(req.params.id);
-  const [rows] = await db.execute("SELECT * FROM rectangulos WHERE id=?", [id]);
-
-  if (rows.length === 0) {
-    return res.status(404).json({ success: false, message: "Rectangulo no encontrado" });
-  }
-
-  res.json({ success: true, data: rows[0] });
-});
 
 // Eliminar rectangulo
 app.delete("/rectangulos/:id", async (req, res) => {
