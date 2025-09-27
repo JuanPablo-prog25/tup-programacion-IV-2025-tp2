@@ -1,0 +1,32 @@
+@url = http://localhost:3000
+
+### obtener la url
+GET {{url}}/
+
+###  obtener los rectangulos
+GET {{url}}/rectangulos
+
+### obtener detalle del rectangulo
+GET {{url}}/rectangulos/1
+
+### crear rectangulo
+POST {{url}}/rectangulos
+Content-Type: application/json
+
+{
+  "ladoA": -4,
+  "ladoB": 4
+}
+
+
+### modificar rectangulo
+PUT {{url}}/rectangulos/6
+Content-Type: application/json
+
+{
+  "ladoA": 4,
+  "ladoB": 4
+}
+
+### borrar rectangulo
+DELETE {{url}}/rectangulos/6
