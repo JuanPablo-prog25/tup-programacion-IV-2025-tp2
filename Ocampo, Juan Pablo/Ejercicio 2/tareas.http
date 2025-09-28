@@ -1,0 +1,37 @@
+@url = http://localhost:3000
+
+###  ver si funciona la API
+GET {{url}}/
+
+###  obtener las tareas
+GET {{url}}/tareas
+
+### obtener solo tareas completadas
+GET {{url}}/tareas?completadas=true
+
+### obtener solo tareas pendientes
+GET {{url}}/tareas?completadas=false
+
+###  obtener detalle de una tarea
+GET {{url}}/tareas/1
+
+### crear tarea valida
+POST {{url}}/tareas
+Content-Type: application/json
+
+{
+  "nombre": "tratar de promocionar la materia",
+  "completada": false
+}
+
+###  modificar tarea
+PUT {{url}}/tareas/2
+Content-Type: application/json
+
+{
+  "nombre": "realizar el tp de programacion",
+  "completada": true
+}
+
+### eliminar tarea
+DELETE {{url}}/tareas/1
