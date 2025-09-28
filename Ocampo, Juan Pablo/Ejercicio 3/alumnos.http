@@ -11,7 +11,7 @@ POST {{url}}/materias
 Content-Type: application/json
 
 {
-  "nombre": "Programación IV"
+  "nombre": "Programacion II"
 }
 
 ###  Obtener los alumnos
@@ -25,31 +25,21 @@ POST {{url}}/alumnos
 Content-Type: application/json
 
 {
-  "nombre": "Juan Pérez",
+  "nombre": "Lautaro Rodriguez",
   "materiaId": 1,
-  "nota1": 8.5,
-  "nota2": 7.0,
+  "nota1": 8,
+  "nota2": 7.5,
   "nota3": 9.0
 }
 
-###  Crear alumno duplicado (misma materia y nombre)
-POST {{url}}/alumnos
-Content-Type: application/json
 
-{
-  "nombre": "Juan Pérez",
-  "materiaId": 1,
-  "nota1": 6.0,
-  "nota2": 6.0,
-  "nota3": 6.0
-}
 
 ###  Modificar alumno
 PUT {{url}}/alumnos/1
 Content-Type: application/json
 
 {
-  "nombre": "Juan Pablo",
+  "nombre": "Juan Ocampo",
   "materiaId": 1,
   "nota1": 9.0,
   "nota2": 8.5,
@@ -57,4 +47,4 @@ Content-Type: application/json
 }
 
 ### Borrar alumno
-DELETE {{url}}/alumnos/1
+DELETE {{url}}/alumnos/5
